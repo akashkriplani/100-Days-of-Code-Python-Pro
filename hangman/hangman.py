@@ -1,46 +1,48 @@
 import random
-import hangman_art
-import hangman_words
+from hangman_art import logo, stages
+from hangman_words import word_list
+from clear_console import clear
 
-lives = 6
-chosen_word = random.choice(hangman_words.word_list)
+print(logo)
 
-placeholder = ""
+chosen_word = random.choice(word_list)
 word_length = len(chosen_word)
-for position in range(word_length):
-    placeholder += "_"
-print(placeholder)
 
 game_over = False
-correct_letters = []
+lives = 6
+
+display = []
+for _ in range(word_length):
+    display += "_"
+
+print(f"{' '.join(display)}")
 
 while not game_over:
-    guess = input("Guess a letter: ").lower()
-    display = ""
-
-    if guess in chosen_word:
-        print(guess + " is in the word")
-    else:
-        lives -= 1
-        print(f"Wrong guess! You have {lives} lives left.")
-        if lives == 0:
-            game_over = True
-            print("You lose!")
-            print(f"The word was: {chosen_word}")
-
-    for letter in chosen_word:
-        if letter == guess:
-            display += letter
-            correct_letters.append(letter)
-        elif letter in correct_letters:
-            display += letter
-        else:
-            display += "_"
+    guess = input("\nGuess a letter: ").lower()
+    clear()
     
-    print(display)
+    if guess in display:
+        print(f"You've already guessed {guess}.")
+
+    for position in range(word_length):
+        letter = chosen_word[position]
+        if letter == guess:
+            display[position] = letter
+    
+    if guess not in chosen_word:
+        lives -= 1
+        if 3 <= lives <= 5:
+            print(f"Eep, you guessed: {guess}, that's not in the word. 😱 You have {lives} chances left before the hangman makes his final judgment.")
+        elif 1 <= lives < 3:
+            print(f"You guessed: {guess}, that's not in the word. You have {lives} chances left 😢...the hangman is coming!!!")
+        elif lives == 0:
+            game_over = True
+            print(f"OOh nooo. The hangman got youu! The answer was: {chosen_word}.😭😭")
+    
+    print(f"{' '.join(display)}")
 
     if "_" not in display:
         game_over = True
-        print("You win!")
+        print("WOOOOT! You've escaped the hangman's noose! 🥲 YOU WINNN!!!! 🥳")
 
-    print(hangman_art.stages[lives])
+    print(stages[lives])
