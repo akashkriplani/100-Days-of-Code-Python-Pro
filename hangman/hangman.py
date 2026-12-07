@@ -1,3 +1,9 @@
+"""Hangman is a word-guessing game where players try to reveal a hidden word.
+
+Guess one letter at a time. Correct guesses reveal matching letters; incorrect
+guesses use up a life. Reveal the whole word before running out of lives to win.
+"""
+
 import random
 from hangman_art import logo, stages
 from hangman_words import word_list

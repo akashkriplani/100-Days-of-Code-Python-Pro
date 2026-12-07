@@ -1,3 +1,6 @@
+# Rules: rock beats scissors, scissors beats paper, and paper beats rock.
+# Matching choices are a draw; otherwise, the winning choice wins the round.
+
 import random
 
 rock = '''

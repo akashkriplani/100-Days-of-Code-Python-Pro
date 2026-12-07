@@ -1,3 +1,5 @@
+# Generates a password with the requested number of letters, symbols, and numbers.
+
 import random
 
 letters = [
