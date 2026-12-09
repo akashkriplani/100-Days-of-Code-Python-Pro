@@ -4,10 +4,16 @@ Guess one letter at a time. Correct guesses reveal matching letters; incorrect
 guesses use up a life. Reveal the whole word before running out of lives to win.
 """
 
+# import sys
+# from pathlib import Path
+
+# # Add the root directory (100-Days-of-Code-Python-Pro) to Python's search path
+# sys.path.append(str(Path(__file__).resolve().parent.parent))
+
 import random
 from hangman_art import logo, stages
 from hangman_words import word_list
-from clear_console import clear
+from utils.clear_console import clear
 
 print(logo)
 
