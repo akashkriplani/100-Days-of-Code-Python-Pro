@@ -9,6 +9,7 @@
 
 import random
 from art import logo
+from utils.clear_console import clear
 
 def blackjack():
     print(logo)
@@ -71,4 +72,6 @@ def blackjack():
 
             play_game = False
 
-blackjack()
+while input("Do you want to play a game of Blackjack? Type 'y' or 'n': ") == "y":
+    clear()
+    blackjack()
